@@ -16,26 +16,32 @@
 <body>
 <main>
 <h1>Gajjanji Privacy Policy</h1>
-<p class="muted">Last updated: 18 December 2026</p>
+<p class="muted">Last updated: 28 December 2026</p>
 
 <p>Gajjanji is a personal money app for Android. It helps you keep your accounts, the money people owe you, and shared trip and group expenses. This page says what the app keeps, why, and who can see it.</p>
 
 <h2>What we keep</h2>
 <ul>
-  <li><b>Sign-in:</b> your email address. If you use "Continue with Google", Google gives us your email and your name. We do not get your Google password or anything else from your Google account.</li>
+  <li><b>Sign-in:</b> your email address. If you use "Continue with Google", Google gives us your email and your name. We never get your Google password.</li>
   <li><b>Profile:</b> the name, phone number and UPI ID you type in the app.</li>
-  <li><b>Your money entries:</b> accounts, balances, expenses, income, budgets, goals and the people who owe you, as you type them.</li>
+  <li><b>Your money entries:</b> accounts, balances, expenses, income, budgets, goals, projects, wages and the people who owe you, as you type them.</li>
+  <li><b>Other people you write down:</b> the names and phone numbers you add yourself, for example someone who owes you, a worker or a group member. Please add only people you really deal with.</li>
   <li><b>Trips and groups:</b> shared expenses, payments, votes and members of trips and groups you join.</li>
-  <li><b>Bill photos</b> you add to an entry or to a trip expense. They are stored privately: your own entry photos only you can see; trip photos the members of that trip can see.</li>
-  <li><b>Place of a trip expense or of your own spending</b> (only if you allow location), to show it on the trip map and on your own spending map. Your own places are seen only by you. You can turn this off in Settings → Privacy &amp; security.</li>
+  <li><b>Bill photos</b> you add to an entry or to a trip expense. Photos of your own entries are saved in <b>your own Google Drive</b> if you allow it, else only on your phone (some older ones are on our database); only you can see them. Trip photos are on our database; the members of that trip can see them.</li>
+  <li><b>Place of a trip expense or of your own spending</b> (only if you allow location), to show it on the trip map and on your own spending map. Once you allow it, the place is read only at the moment you save a new expense, never in the background. Your own places are seen only by you. You can turn it off any time in the app's Settings ("Save place (GPS) with expenses") or in your phone's settings.</li>
   <li><b>Notification token</b>, so the app can tell you about approvals and payments. Phone notifications do not show amounts or descriptions; open the app to see them.</li>
-  <li><b>When you last opened the app</b> and the app version, so we can fix problems in old versions.</li>
-  <li><b>Usage counts</b>: to improve the app, we count how many people use each part (for example how many people made a trip or use Wages). We look only at these totals, not at anyone's names, amounts or entries.</li>
+  <li><b>App use:</b> when you last opened the app, how many times, the app version and whether it is Android or iPhone, so we can fix problems. Also which phones and browsers are signed in to your account, so you can see and sign them out.</li>
+  <li><b>Messages to us:</b> what you write in "Suggest / Report a problem", with the phone number and email you give there, so we can reply.</li>
+  <li><b>Pro:</b> whether you have Pro and until when.</li>
 </ul>
+
+<h2>Google Drive</h2>
+<p>If you allow Google Drive, Gajjanji can open only the files it made itself (your bill photos, in a "Gajjanji" folder). It cannot see any other file in your Drive. We use this only to save and show your bill photos, never for ads, and we do not give it to anyone. Our database keeps only the file's id. You can remove this permission any time in your Google account.</p>
+<p>Gajjanji's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
 <h2>What stays on your phone</h2>
 <ul>
-  <li><b>Contacts:</b> used only to show your friends by the names you saved. Your contact list is not sent to us.</li>
+  <li><b>Contacts:</b> used only to show your friends by the names you saved. Your contact list is not sent to us; only a name or number you choose to add is saved.</li>
   <li><b>Camera:</b> used to scan UPI QR codes and take bill photos.</li>
   <li>App settings, app lock and backup files you save.</li>
   <li>When you sign out, your money data is removed from the phone (it stays safe on our database for your next sign-in).</li>
@@ -43,7 +49,7 @@
 
 <h2>Who can see it</h2>
 <ul>
-  <li><b>Only you:</b> your accounts, the people who owe you, budgets and settings.</li>
+  <li><b>Only you:</b> your accounts, the people who owe you, wages, budgets and settings, unless you choose to show an entry to the other person.</li>
   <li><b>People in the same trip or group:</b> your name, UPI ID, and the expenses, payments, photos and places of that trip or group. Nothing from your own accounts. Your phone number is seen only by the person who runs a circle or kuri (the Gajjanji or organizer); in a trip, by the members still in it.</li>
   <li><b>Joining:</b> nobody is put into a trip, circle, kuri, committee, event or family account without your “Join”. Joining with a code or QR also needs the yes of the person who runs it.</li>
   <li><b>After you leave a trip or circle</b>, you still see what happened while you were in it, but not new expenses, photos or phone numbers.</li>
@@ -55,20 +61,20 @@
 <p>All data travels encrypted (HTTPS) between the app and our database. Each person can read only their own data and the trips and groups they are in. You can lock the app with your phone's fingerprint, face, pattern or PIN.</p>
 
 <h2>Purchases</h2>
-<p>The paid plan (Pro) is bought through Google Play. Google handles the payment and RevenueCat (a purchase service) tells us the result: we never see your card, bank or UPI details. We keep only whether you have Pro and until when.</p>
+<p>The paid plan (Pro) is bought through Google Play. Google handles the payment and RevenueCat (a purchase service) tells us the result: we never see your card, bank or UPI details. RevenueCat gets an account number made by us (not your name, phone or money entries) and the purchase details from Google Play. We keep only whether you have Pro, which plan and until when. You can cancel any time in Google Play.</p>
 
 <h2>Where it is stored</h2>
-<p>Data is stored on your phone and on our database at Supabase (a cloud database service, Mumbai region in India), protected so each person can read only what they are allowed to. Notifications are sent through Expo and Google Firebase. Sign-in with Google uses Google. Maps are drawn with OpenStreetMap: when you open a map, the map pictures for that area are loaded from OpenStreetMap and the map program from unpkg.com, so those services see which area is shown (not your entries).</p>
+<p>Data is stored on your phone and on our database at Supabase (a cloud database service, Mumbai region in India), protected so each person can read only what they are allowed to. These companies work for us only to run the app. Notifications are sent through Expo and Google Firebase. Sign-in with Google uses Google. Maps are drawn with OpenStreetMap: when you open a map, the map pictures for that area are loaded from OpenStreetMap and the map program from unpkg.com, so those services see which area is shown (not your entries).</p>
 
 <h2>Deleting your data</h2>
 <p>You can delete entries, accounts, goals and Debtors entries in the app at any time.</p>
-<p><b>Delete your whole account:</b> in the app, open ☰ Menu → Settings → Data → Delete my account. It happens at once.
+<p><b>Delete your whole account:</b> in the app, open ☰ Menu → Settings → Backup &amp; my data → Delete account. It happens at once.
 If you cannot open the app, see <a href="delete-account.html">Delete your Gajjanji account</a> to ask us by email; we delete it within 30 days.</p>
-<p>What is deleted: your sign-in, name, phone number, UPI ID, your accounts and entries, the people who owe you, bill photos of your own entries, budgets, goals, categories, notifications and the notification token.</p>
-<p>What is kept: expenses and payments of trips and groups you were in, because the other members' balances depend on them. Your name in them is replaced by "Deleted user" and your phone number is removed, in trips, circles, kuris, committees, events and family accounts. A group you made is handed to another member who uses Gajjanji, so it is not lost for the others. Bill photos added to a trip stay with that trip. Backup files you saved yourself stay wherever you saved them.</p>
+<p>What is deleted: your sign-in, name, phone number, UPI ID, your accounts and entries, the people who owe you, bill photos of your own entries, budgets, goals, categories, wages, projects, messages to us, notifications and the notification token.</p>
+<p>What is kept: expenses and payments of trips and groups you were in, because the other members' balances depend on them. Your name in them is replaced by "Deleted user" and your phone number is removed, in trips, circles, kuris, committees, events and family accounts. A group you made is handed to another member who uses Gajjanji, so it is not lost for the others. Bill photos added to a trip stay with that trip. Backup files you saved yourself stay wherever you saved them, and bill photos in your own Google Drive stay there until you delete them. Google Play and RevenueCat keep their own record of purchases. Deleting your account does not cancel a Pro subscription: cancel it in Google Play.</p>
 
 <h2>Children</h2>
-<p>Gajjanji is not meant for children under 13.</p>
+<p>Gajjanji is made for adults (18 and over). It is not meant for children.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes, we will update this page and the date at the top.</p>
