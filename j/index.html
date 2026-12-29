@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Join on Gajjanji</title>
+<meta property="og:title" content="Join on Gajjanji">
+<meta property="og:description" content="Tap to join the trip or circle. The link works for 6 minutes.">
+<meta property="og:image" content="https://gajjanji.github.io/icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;background:#f6f3eb;color:#1c2b25;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+main{width:100%;max-width:400px;text-align:center;display:grid;gap:14px}
+img{width:84px;height:84px;border-radius:20px;margin:0 auto}
+h1{font-size:23px;line-height:1.3}
+p{color:#5b6862;line-height:1.5;font-size:16px}
+a.b{display:block;background:#0f6b50;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:16px;border-radius:14px}
+a.q{color:#0f6b50;font-size:15px;padding:8px}
+#left{font-weight:700;color:#0f6b50;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img src="/icon.png" alt="">
+  <div id="ok" hidden>
+    <h1>Join on Gajjanji<br>Gajjanji-യിൽ ചേരൂ</h1>
+    <p style="margin:10px 0 16px">Time left · ബാക്കി സമയം <span id="left"></span></p>
+    <a class="b" id="go" href="#">Join · ചേരുക</a>
+    <p id="how" style="margin-top:14px;font-size:14px" hidden>No app yet? Install it, sign in, and the join screen opens.<br>App ഇല്ലെങ്കിൽ install ചെയ്ത് sign in ചെയ്യൂ; ചേരാനുള്ള screen തുറക്കും.</p>
+    <a class="q" id="web" href="#" style="display:block;margin-top:6px" hidden>Use in the browser · browser-ൽ തുറക്കുക</a>
+  </div>
+  <div id="end" hidden>
+    <h1>This link has ended<br>ഈ link-ന്റെ സമയം കഴിഞ്ഞു</h1>
+    <p style="margin-top:10px">Ask the Gajjanji for a new link.<br>ഗജാഞ്ചിയോട് പുതിയ link ചോദിക്കൂ.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var m = /^#([0-9A-Fa-f]{12})\.([0-9a-z]{1,8})$/.exec(location.hash);
+  if (!m) { $('end').hidden = false; return; }
+  var code = m[1].toUpperCase(), ends = parseInt(m[2], 36) * 1000;
+  var android = /Android/i.test(navigator.userAgent);
+  var web = '/app/#join=' + code;
+  var play = 'https://play.google.com/store/apps/details?id=com.gajjanji.app&referrer=' + encodeURIComponent('join=' + code);
+  // Android: the app if it is there, else its Play Store page (which hands the code to the app after the install)
+  var app = 'intent://join?code=' + code + '#Intent;scheme=gajjanji;package=com.gajjanji.app;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+  $('go').href = android ? app : web;
+  $('web').href = web;
+  $('how').hidden = $('web').hidden = !android;
+  function tick() {
+    var s = Math.min(360, Math.round((ends - Date.now()) / 1000));
+    if (s <= 0) { $('ok').hidden = true; $('end').hidden = false; return; }
+    $('ok').hidden = false;
+    $('left').textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
+    setTimeout(tick, 1000);
+  }
+  tick();
+  // iPhone / computer: straight to the web app. Android waits for the tap (Chrome opens an app only after one).
+  if (!android && ends > Date.now()) location.replace(web);
+})();
+</script>
+</body>
+</html>
